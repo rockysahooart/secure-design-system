@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -9,14 +10,14 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "skills/secure-design-system/scripts/audit.py"
 
 
-def run(path):
-    return subprocess.run([sys.executable, str(SCRIPT), str(path), "--json"], capture_output=True, text=True)
+def run(path, *options):
+    return subprocess.run([sys.executable, str(SCRIPT), str(path), "--json", *options], capture_output=True, encoding="utf-8")
 
 
-def rules(source, name="A.jsx"):
+def rules(source, name="A.jsx", *options):
     with tempfile.TemporaryDirectory() as folder:
         Path(folder, name).write_text(source, encoding="utf-8")
-        return {f["rule"] for f in json.loads(run(folder).stdout)["findings"]}
+        return {f["rule"] for f in json.loads(run(folder, *options).stdout)["findings"]}
 
 
 class AuditTest(unittest.TestCase):
@@ -28,6 +29,15 @@ class AuditTest(unittest.TestCase):
     def test_risky_action(self):
         self.assertIn("risky-action", rules("<button>Delete account</button>"))
         self.assertNotIn("risky-action", rules("<button>Delete</button><button>Undo</button>"))
+
+    def test_send_money_button(self):
+        self.assertIn("risky-action", rules("<button>Send $900</button>"))
+
+    def test_words_from_another_industry(self):
+        button = "<button>Prescribe 10 mg</button><button>Shut down pump</button>"
+        self.assertNotIn("risky-action", rules(button))
+        self.assertIn("risky-action", rules(button, "A.jsx", "--also", "prescribe"))
+        self.assertIn("risky-action", rules(button, "A.jsx", "--also", "evict, shut down"))
 
     def test_load_without_failed_state(self):
         self.assertIn("no-failed-state", rules("fetch('/alerts').then(show)"))
@@ -48,6 +58,18 @@ class AuditTest(unittest.TestCase):
             Path(folder, "node_modules/x.js").write_text("confirm('Are you sure')")
             Path(folder, "ok.jsx").write_text("<p>Hi</p>")
             self.assertEqual(json.loads(run(folder).stdout)["findings"], [])
+
+    def test_prompt_covers_the_whole_skill(self):
+        prompt = (ROOT / "PROMPT.md").read_text(encoding="utf-8")
+        for name in ("Action", "Setting", "Status", "Decision card", "Receipt", "Go", "Glance", "Stop"):
+            self.assertIn(f"- {name}:", prompt)
+
+    def test_every_guide_the_skill_names_exists(self):
+        skill = ROOT / "skills/secure-design-system"
+        named = re.findall(r"`((?:references|assets|scripts)/[\w./-]+)`", (skill / "SKILL.md").read_text(encoding="utf-8"))
+        self.assertTrue(named)
+        for name in named:
+            self.assertTrue((skill / name).exists(), name)
 
 
 if __name__ == "__main__":

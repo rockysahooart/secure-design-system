@@ -2,7 +2,8 @@
 """Scan UI code for patterns that can put people at risk.
 
 It reads text, not behavior, so treat every result as a question to look into.
-Usage: python3 audit.py PATH [--json]
+Usage: python3 audit.py PATH [--also "word, two words"] [--json]
+Use --also to add the risky actions in your industry, like "prescribe, evict".
 Exit code: 0 when the scan ran, 2 when the path is wrong or holds no UI files.
 """
 import argparse
@@ -41,10 +42,16 @@ LINE_RULES = [
      "Show a failed state that says what didn't happen."),
 ]
 
-RISKY = re.compile(r">\s*((?:delete|remove|revoke|transfer|wire|send \$|pay|approve|grant|lock|disable|export|share)\b[^<{]{0,40})<", re.I)
+RISKY_WORDS = ["delete", "remove", "revoke", "transfer", "wire", "pay", "refund", "approve", "grant",
+               "lock", "unlock", "disable", "override", "terminate", "export", "share", "publish"]
 SAFETY = re.compile(r"\bundo\b|can[’']?t be undone|cannot be undone|DecisionCard|AlertDialog|ConfirmDialog|\bconfirm", re.I)
 LOADS = re.compile(r"\bfetch\s*\(|\baxios\b|useQuery\s*\(|useSWR\s*\(")
 FAILS = re.compile(r"\b(isError|error|failed|onError|catch)\b", re.I)
+
+
+def risky_pattern(extra=()):
+    words = "|".join(re.escape(w) for w in [*RISKY_WORDS, *extra])
+    return re.compile(rf">\s*((?:send \$|(?:{words})\b)[^<{{]{{0,40}})<", re.I)
 
 
 def files(root):
@@ -63,7 +70,7 @@ def line_of(text, index):
     return text.count("\n", 0, index) + 1
 
 
-def scan(text, name):
+def scan(text, name, risky):
     found = []
 
     def add(rule, level, index, harm, fix):
@@ -74,7 +81,7 @@ def scan(text, name):
         for match in pattern.finditer(text):
             add(rule, level, match.start(), harm, fix)
     if not SAFETY.search(text):
-        for match in RISKY.finditer(text):
+        for match in risky.finditer(text):
             label = " ".join(match.group(1).split())
             add("risky-action", "first", match.start(1),
                 f"'{label}' may happen in one tap, with no undo or warning in this file.",
@@ -104,21 +111,26 @@ def report(found, count):
 def main():
     parser = argparse.ArgumentParser(description="Scan UI code for patterns that can put people at risk.")
     parser.add_argument("path", type=Path)
+    parser.add_argument("--also", default="", metavar="WORDS",
+                        help="more risky button words for your industry, separated by commas")
     parser.add_argument("--json", action="store_true", help="print results as JSON")
     args = parser.parse_args()
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8")  # Windows terminals may use another encoding
+    risky = risky_pattern([w.strip() for w in args.also.split(",") if w.strip()])
     if not args.path.exists():
         print(f"Can't find {args.path}", file=sys.stderr)
         return 2
     found, count, unread = [], 0, []
     for path in files(args.path):
-        name = path.name if path == args.path else str(path.relative_to(args.path))
+        name = path.name if path == args.path else path.relative_to(args.path).as_posix()
         try:
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
             unread.append(name)
             continue
         count += 1
-        found += scan(text, name)
+        found += scan(text, name, risky)
     for name in unread:
         print(f"Couldn't read {name}, so it wasn't checked.", file=sys.stderr)
     if not count:

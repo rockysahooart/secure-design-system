@@ -1,6 +1,6 @@
 ---
 name: secure-design-system
-description: Review an existing design system or component library (code, Figma, or docs) and flesh it out so security is built into the parts. Finds risky actions that look harmless, failures that look like success, missing states, and hidden role rules, then proposes tokens, component states, and wording that fit the system already there. Use when someone asks to make a design system, component library, or UI kit more secure, safer, or more trustworthy, or to add risk, approval, error, or audit states.
+description: Review the design system, component library, or UI kit someone already has, in any industry, and build security into its parts. Finds risky actions that look harmless, failures that look like success, missing states, and hidden role rules, then proposes tokens, component states, and wording that fit the system already there. Use when someone asks to make a design system or UI safer, more secure, or more trustworthy, or to add risk, approval, error, or audit states.
 ---
 
 # Secure design system
@@ -23,8 +23,12 @@ Find the components, tokens, and docs. Note the naming style, variant names, and
 
 Also find out, from the files or by asking:
 - What does the product do, and who uses it?
+- Who could get hurt who isn't on the screen? A patient, a tenant, a student.
 - How big is it? See `references/scale.md`.
 - What's the worst thing someone could do by accident?
+- Which laws or company rules apply? Ask. Don't guess, and don't say the product follows them.
+
+Then use `references/any-industry.md` to turn the answers into a list of risky actions. It works for industries that aren't in its table.
 
 ### 2. List what people can do
 
@@ -50,11 +54,15 @@ For code, run this from the skill's own folder:
 python3 scripts/audit.py PATH_TO_COMPONENTS
 ```
 
+Add the industry's own risky words with `--also`, such as `--also "prescribe, discharge"`. On Windows, use `python` or `py` in place of `python3`.
+
+It only reads web code (`.jsx`, `.tsx`, `.js`, `.ts`, `.vue`, `.svelte`, `.html`, `.astro`). For anything else, like Swift, Kotlin, or a Figma file, skip the scan and check by hand.
+
 It looks for patterns that often cause trouble. It reads text, so it misses things and it flags things that are fine. Open every file it names and decide for yourself. Drop the false alarms, and look for what it couldn't see.
 
 ### 4. Check the five parts
 
-Compare the system with `references/components.md`:
+Compare the system with `references/components.md`. To try the parts on a real situation, use `references/scenarios.md`.
 
 | Part | Security rule | UX law |
 |---|---|---|
