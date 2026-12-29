@@ -1,0 +1,16 @@
+{
+  "$description": "Starter tokens that carry meaning. Map the values to your own palette and check contrast.",
+  "risk": {
+    "go": { "$type": "color", "$value": "#15171C", "$description": "Easy to undo. Outline only." },
+    "stop": { "$type": "color", "$value": "#1B4DDB", "$description": "The one choice that matters most on this screen." }
+  },
+  "status": {
+    "checked-text": { "$type": "color", "$value": "#565B66", "$description": "Quiet, because nothing needs you." },
+    "checking-text": { "$type": "color", "$value": "#15171C", "$description": "Not finished. Use on checking-fill." },
+    "checking-fill": { "$type": "color", "$value": "#F2F4F6" },
+    "unsure-text": { "$type": "color", "$value": "#6B4700", "$description": "Nobody knows yet. Never style this like checked." },
+    "unsure-fill": { "$type": "color", "$value": "#FFEFC2" },
+    "failed-text": { "$type": "color", "$value": "#8C1D12", "$description": "The check failed. Not the same as safe." },
+    "failed-fill": { "$type": "color", "$value": "#FBDCD7" }
+  }
+}
