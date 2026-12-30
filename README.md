@@ -6,6 +6,8 @@ Point an AI agent at the design system you already have. It finds the places whe
 
 It works for any industry, from a one-person bakery to a hospital or a bank.
 
+**[See the case study](https://rockysahooart.github.io/secure-design-system/)** to find out how it was made and why.
+
 ## What you'll get
 
 A short report, with the worst problem first. For example:
@@ -158,6 +160,7 @@ The rules and laws are well known. Pairing them this way is my own idea, not a s
 | [Scenarios](skills/secure-design-system/references/scenarios.md) | Six workplaces to test with |
 | [Words](skills/secure-design-system/references/writing.md) | What to write instead of "Are you sure?" |
 | [Testing](skills/secure-design-system/references/testing.md) | How to find out if it works |
+| [Case study](docs/index.html) | The website, in one file |
 | [Before](examples/before/SendMoney.jsx) and [after](examples/after/SendMoney.jsx) | The same screen, risky and then safer |
 
 ## What it can't do

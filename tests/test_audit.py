@@ -1,3 +1,4 @@
+import html
 import json
 import re
 import subprocess
@@ -63,6 +64,12 @@ class AuditTest(unittest.TestCase):
         prompt = (ROOT / "PROMPT.md").read_text(encoding="utf-8")
         for name in ("Action", "Setting", "Status", "Decision card", "Receipt", "Go", "Glance", "Stop"):
             self.assertIn(f"- {name}:", prompt)
+
+    def test_website_copies_the_same_prompt(self):
+        prompt = re.search(r"```text\n(.*?)```", (ROOT / "PROMPT.md").read_text(encoding="utf-8"), re.S).group(1)
+        page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        shown = re.search(r'<textarea id="prompt"[^>]*>(.*?)</textarea>', page, re.S).group(1)
+        self.assertEqual(html.unescape(shown), prompt)
 
     def test_every_guide_the_skill_names_exists(self):
         skill = ROOT / "skills/secure-design-system"
