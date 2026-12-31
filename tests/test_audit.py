@@ -60,25 +60,22 @@ class AuditTest(unittest.TestCase):
             Path(folder, "ok.jsx").write_text("<p>Hi</p>")
             self.assertEqual(json.loads(run(folder).stdout)["findings"], [])
 
+    def prompt(self):
+        found = re.findall(r"```text\n(.*?)```", (ROOT / "PROMPT.md").read_text(encoding="utf-8"), re.S)
+        self.assertEqual(len(found), 1)
+        return found[0]
+
     def test_prompt_covers_the_whole_skill(self):
-        prompt = (ROOT / "PROMPT.md").read_text(encoding="utf-8")
+        prompt = self.prompt()
         for name in ("Action", "Setting", "Status", "Decision card", "Receipt", "Go", "Glance", "Stop"):
             self.assertIn(f"- {name}:", prompt)
+        self.assertIn("https://github.com/rockysahooart/secure-design-system", prompt)
 
-    def test_website_copies_the_same_prompt(self):
-        prompt = re.search(r"```text\n(Review my.*?)```", (ROOT / "PROMPT.md").read_text(encoding="utf-8"), re.S).group(1)
-        page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
-        shown = re.search(r'<textarea id="prompt"[^>]*>(.*?)</textarea>', page, re.S).group(1)
-        self.assertEqual(html.unescape(shown), prompt)
-
-    def test_start_page_uses_the_same_prompts(self):
-        prompts = re.findall(r"```text\n(Help me.*?)```", (ROOT / "PROMPT.md").read_text(encoding="utf-8"), re.S)
-        page = (ROOT / "docs/start/index.html").read_text(encoding="utf-8")
-        shown = re.findall(r"<template[^>]*>(.*?)</template>", page, re.S)
-        self.assertEqual(len(prompts), 2)
-        self.assertEqual([html.unescape(s) for s in shown], prompts)
-        for prompt in prompts:
-            self.assertIn("https://github.com/rockysahooart/secure-design-system", prompt)
+    def test_both_pages_show_the_same_prompt(self):
+        for page in ("docs/index.html", "docs/start/index.html"):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            shown = re.search(r'<textarea id="prompt"[^>]*>(.*?)</textarea>', text, re.S).group(1)
+            self.assertEqual(html.unescape(shown), self.prompt(), page)
 
     def test_links_between_files_work(self):
         for page in [*ROOT.glob("*.md"), *ROOT.glob("skills/**/*.md")]:

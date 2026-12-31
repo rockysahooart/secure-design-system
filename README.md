@@ -29,7 +29,7 @@ It works for any industry, from a one-person bakery to a hospital or a bank.
 | | What it is | Who it's for |
 |---|---|---|
 | **[Figma file](https://www.figma.com/design/0gmDXphv5ad3O1dlJXK2nw?node-id=0-1)** | Seven components with their states, plus color, spacing, and text styles | Designers |
-| **[Prompts](PROMPT.md)** | Paste one into any AI agent. It includes the link to this repo | Everyone |
+| **[Prompt](PROMPT.md)** | Paste it into any AI agent. It includes the link to this repo | Everyone |
 | **[AGENTS.md](AGENTS.md)** | Where your agent starts reading | AI agents |
 | **[Skill](skills/secure-design-system/SKILL.md)** | The same guide, installed in Claude Code | People who'll use it often |
 | **[Scanner](#3-run-only-the-scanner)** | Finds risky patterns in web code | Developers |
@@ -63,21 +63,19 @@ The rules and laws are well known. Pairing them this way is my own idea, not a s
 
 | You want to | Do this | You need |
 |---|---|---|
-| Try it now, with any AI | [Paste a prompt](#1-paste-a-prompt) | Any AI chat or agent |
+| Try it now, with any AI | [Paste the prompt](#1-paste-the-prompt) | Any AI chat or agent |
 | Use it often in Claude Code | [Install the skill](#2-install-the-skill-in-claude-code) | Claude Code |
 | Only check your code | [Run the scanner](#3-run-only-the-scanner) | Python 3.8 or newer |
 
 ---
 
-## 1. Paste a prompt
+## 1. Paste the prompt
 
-1. Open the **[start page](https://rockysahooart.github.io/secure-design-system/start/)** and choose whether you're making something new or improving what you have.
-2. Copy the prompt and paste it into your agent.
-3. Answer its questions. It's told to wait for your yes before it designs or changes anything.
+1. Copy the prompt from the **[start page](https://rockysahooart.github.io/secure-design-system/start/)** or from [PROMPT.md](PROMPT.md).
+2. Paste it into your agent. There's nothing to fill in.
+3. Answer its questions. It's told to show you every change it wants to make, and wait for your yes.
 
 **Using Figma?** Open the [Figma file](https://www.figma.com/design/0gmDXphv5ad3O1dlJXK2nw?node-id=0-1) and duplicate it to your drafts first. Then give your agent the link to your copy.
-
-**Can't use the page?** The same prompts are in [PROMPT.md](PROMPT.md), with one for agents that can't open links.
 
 ---
 
@@ -182,7 +180,7 @@ It reads `.jsx`, `.tsx`, `.js`, `.ts`, `.vue`, `.svelte`, `.html`, and `.astro` 
 | File | What it's for |
 |---|---|
 | [Start page](docs/start/index.html) | The link to send people |
-| [PROMPT.md](PROMPT.md) | The prompts for any AI |
+| [PROMPT.md](PROMPT.md) | The prompt for any AI |
 | [AGENTS.md](AGENTS.md) | Where an AI agent starts |
 | [SKILL.md](skills/secure-design-system/SKILL.md) | The steps Claude follows |
 | [Designing something new](skills/secure-design-system/references/designing.md) | The steps for a new screen or system |

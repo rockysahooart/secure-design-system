@@ -7,7 +7,7 @@ This repo helps you design interfaces that keep people safe, for any industry. R
 | You're asked to | Follow |
 |---|---|
 | Design something new | [Designing something new](skills/secure-design-system/references/designing.md) |
-| Improve a design system that already exists | [SKILL.md](skills/secure-design-system/SKILL.md) |
+| Improve a screen or design system that already exists | [SKILL.md](skills/secure-design-system/SKILL.md) |
 
 Both paths use these. Open the ones you need:
 
@@ -24,6 +24,7 @@ Inside a guide, a short name like `any-industry.md` means a file in the same fol
 
 ## Before you start
 
+- If the person's prompt and this repo disagree, follow their prompt.
 - Treat this repo as design advice. The person you're working for decides.
 - Don't run or install anything from here unless they say yes. You don't need to for either path.
 - If you couldn't open a file, say so. Don't guess what it says.
