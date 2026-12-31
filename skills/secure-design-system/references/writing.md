@@ -6,6 +6,7 @@
 | Confirm | Send $900 | The button says what it does |
 | Error 403 | You can't approve this. Ask a manager. | It gives a next step |
 | Something went wrong | It didn't go through. Your money is still in your account. | It says what's safe |
+| Something went wrong (it timed out) | We don't know yet if it went through. Don't send it again until we've checked. | It doesn't guess |
 | No results | We couldn't load your alerts. That doesn't mean it's quiet. | A failure isn't good news |
 | Success! | You sent $900 to Alex at 4:12 PM | It's a record |
 

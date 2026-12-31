@@ -38,7 +38,7 @@ If you don't know, write "unknown." Never assume it's safe. In an emergency, wai
 4. SHOW ME THE PLAN, THEN WAIT
 Before you design or change anything, show me:
 - The list of actions and their speeds
-- Every change you want to make, most important first. For each one: what it looks like or says now, what it will look like or say, why, and who it protects. If it's new, say what you'll make and why.
+- Every change you want to make, most important first. For each one: what it looks like or says now, what it will look like or say, why, and who it protects. If it's new, say what you'll make and why. Include the versions for when something changes or fails.
 - What will stay the same
 - What you're not sure about
 Give every change a speed too. It's Stop if it touches money, privacy, access, words about a failure, or a safe setting, or if it takes a step away. It's Glance if it changes what something means. It's Go if it's only looks or a typo.
@@ -50,7 +50,7 @@ Now: what it says or looks like today
 After: what it will say or look like
 Why: one sentence
 Protects: who this helps
-Keep: the fact that has to stay, even if the words change. Write "none" if there isn't one.
+Keep: the fact that has to stay, even if the words change. A Stop change always has one. For the others, write "none" if there isn't one.
 
 Tell me I can paste that block into the review sheet: https://rockysahooart.github.io/secure-design-system/review/
 Don't start until I answer. Do only what I said yes to, and use my words where I changed yours. If I didn't decide on something, leave it as it is.
@@ -67,7 +67,7 @@ Never edit the original.
 6. WRITE WORDS THAT KEEP PEOPLE SAFE
 - "Are you sure?" becomes "Send $900 to Alex?"
 - "Confirm" becomes "Send $900"
-- "Something went wrong" becomes "It didn't go through. Your money is still in your account."
+- "Something went wrong" becomes "It didn't go through. Your money is still in your account." Only say that when you know it failed. If it timed out, say "We don't know yet if it went through. Don't send it again until we've checked."
 - "No results" becomes "We couldn't load your alerts. That doesn't mean it's quiet."
 Say what happened, what didn't, and what to do next. Keep it short and plain. Don't blame people. Don't scare them about small things. Don't tell an attacker too much, like whether an email has an account.
 

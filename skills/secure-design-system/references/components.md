@@ -61,6 +61,7 @@ Holds the question, the proof, what isn't known, the action, and a safer choice.
 |---|---|
 | Done | What happened, who decided, why, and what you can still do |
 | Waiting | That nothing has happened yet |
-| Failed | What's still safe, and what to do next |
+| Not sure | That it might have gone through, and not to try again until it's checked. Use this for a timeout. |
+| Failed | What's still safe, and what to do next. Only when you know it failed. |
 
 - **Server check:** the record is saved by the server and can't be edited from the UI.
