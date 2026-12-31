@@ -41,7 +41,19 @@ Before you design or change anything, show me:
 - Every change you want to make, most important first. For each one: what it looks like or says now, what it will look like or say, why, and who it protects. If it's new, say what you'll make and why.
 - What will stay the same
 - What you're not sure about
-Number the changes so I can say yes, no, or "change this" to each one. Don't start until I answer. Only make the ones I said yes to.
+Give every change a speed too. It's Stop if it touches money, privacy, access, words about a failure, or a safe setting, or if it takes a step away. It's Glance if it changes what something means. It's Go if it's only looks or a typo.
+End with all the changes in one code block, in exactly this format:
+
+CHANGE 1: a short name
+Speed: Go, Glance, or Stop
+Now: what it says or looks like today
+After: what it will say or look like
+Why: one sentence
+Protects: who this helps
+Keep: the fact that has to stay, even if the words change. Write "none" if there isn't one.
+
+Tell me I can paste that block into the review sheet: https://rockysahooart.github.io/secure-design-system/review/
+Don't start until I answer. Do only what I said yes to, and use my words where I changed yours. If I didn't decide on something, leave it as it is.
 
 5. DESIGN WITH FIVE PARTS
 - Action: a button that says what it will do, like "Send $900" and not "Confirm." If it's not someone's role, say who can do it. (Least privilege: only give the access people need. Hick's Law: more choices take longer.)
@@ -49,7 +61,7 @@ Number the changes so I can say yes, no, or "change this" to each one. Don't sta
 - Status: checked, still checking, not sure, or couldn't check. An empty list and a list that didn't load must look different. (Fail-safe defaults: if you're not sure, stay safe. Doherty Threshold: fast answers keep people focused.)
 - Decision card: the question, the proof, what we don't know, the action, and a safer choice, all together. (Zero trust: always check. Aesthetic-Usability Effect: good-looking things seem more right than they are.)
 - Receipt: what happened, who decided, why, and what they can still do. (Audit trail: keep a record. Peak-End Rule: people remember the ending.)
-Use my components, names, and tokens first. Add a version of something I have before you make something new. If I have nothing yet and we're working in Figma, ask me to duplicate this starter file and send you my copy: https://www.figma.com/design/0gmDXphv5ad3O1dlJXK2nw?node-id=0-1
+Don't change my brand or colors. If a color is too hard to read, show me first. Use my components, names, and tokens first. Add a version of something I have before you make something new. If I have nothing yet and we're working in Figma, ask me to duplicate this starter file and send you my copy: https://www.figma.com/design/Ib4pzUNFCi3FoBmRSzy484?node-id=0-1
 Never edit the original.
 
 6. WRITE WORDS THAT KEEP PEOPLE SAFE

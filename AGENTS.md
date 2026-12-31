@@ -16,7 +16,8 @@ Both paths use these. Open the ones you need:
 - [Any industry](skills/secure-design-system/references/any-industry.md): how to find the risky actions
 - [Team size](skills/secure-design-system/references/scale.md): who gives the second yes
 - [Starter tokens](skills/secure-design-system/assets/risk-tokens.json): colors that carry meaning
-- [Figma components](https://www.figma.com/design/0gmDXphv5ad3O1dlJXK2nw?node-id=0-1): the same parts, ready to copy
+- [Reviewing changes](skills/secure-design-system/references/reviewing.md): who approves what, and the format for your plan
+- [Figma components](https://www.figma.com/design/Ib4pzUNFCi3FoBmRSzy484?node-id=0-1): the same parts, ready to copy
 
 If links don't open for you, add the path to this address: `https://raw.githubusercontent.com/rockysahooart/secure-design-system/main/`
 

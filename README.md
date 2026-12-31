@@ -28,7 +28,7 @@ It works for any industry, from a one-person bakery to a hospital or a bank.
 
 | | What it is | Who it's for |
 |---|---|---|
-| **[Figma file](https://www.figma.com/design/0gmDXphv5ad3O1dlJXK2nw?node-id=0-1)** | Seven components with their states, plus color, spacing, and text styles | Designers |
+| **[Figma file](https://www.figma.com/design/Ib4pzUNFCi3FoBmRSzy484?node-id=0-1)** | Ten components with their states and instructions, a review guide, and before and after examples | Designers |
 | **[Prompt](PROMPT.md)** | Paste it into any AI agent. It includes the link to this repo | Everyone |
 | **[AGENTS.md](AGENTS.md)** | Where your agent starts reading | AI agents |
 | **[Skill](skills/secure-design-system/SKILL.md)** | The same guide, installed in Claude Code | People who'll use it often |
@@ -46,7 +46,7 @@ Each part pairs a security rule with a UX law.
 | **Decision card** | Puts the proof beside the choice | Zero trust | Aesthetic-Usability Effect |
 | **Receipt** | Says what happened and what's next | Audit trail | Peak-End Rule |
 
-The rules and laws are well known. Pairing them this way is my own idea, not a standard. The Figma file has two small helpers too: a **proof row**, and a **quick card** for easy choices.
+The rules and laws are well known. Pairing them this way is my own idea, not a standard. The Figma file also has smaller helpers, like a **proof row**, a **quick card** for easy choices, and a **change card** for reviews.
 
 ## The words
 
@@ -74,8 +74,9 @@ The rules and laws are well known. Pairing them this way is my own idea, not a s
 1. Copy the prompt from the **[start page](https://rockysahooart.github.io/secure-design-system/start/)** or from [PROMPT.md](PROMPT.md).
 2. Paste it into your agent. There's nothing to fill in.
 3. Answer its questions. It's told to show you every change it wants to make, and wait for your yes.
+4. Paste its plan into the **[review sheet](https://rockysahooart.github.io/secure-design-system/review/)**. Say yes, no, or use your own words, then copy your answers back to your agent. Your plan stays in your browser.
 
-**Using Figma?** Open the [Figma file](https://www.figma.com/design/0gmDXphv5ad3O1dlJXK2nw?node-id=0-1) and duplicate it to your drafts first. Then give your agent the link to your copy.
+**Using Figma?** Open the [Figma file](https://www.figma.com/design/Ib4pzUNFCi3FoBmRSzy484?node-id=0-1) and duplicate it to your drafts first. Then give your agent the link to your copy.
 
 ---
 

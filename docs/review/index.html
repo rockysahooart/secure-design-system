@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decide what your agent changes</title>
+<meta name="description" content="Paste your agent’s plan, decide on each change, and copy your answers back.">
+<meta property="og:title" content="Decide what your agent changes">
+<meta property="og:description" content="Paste your agent’s plan, decide on each change, and copy your answers back.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Crect width='2' height='2' fill='%2315171c'/%3E%3Crect width='1' height='2' fill='%231b4ddb'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:HG;src:url(../fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 19px/1.5 HG,system-ui,sans-serif;color:#15171c;--hb:#fff;--hf:#15171c}
+.paper{--bg:#fff;--fg:#15171c}.quiet{--bg:#eceff3;--fg:#15171c}.ink{--bg:#15171c;--fg:#fff}.blue{--bg:#1b4ddb;--fg:#fff}.yellow{--bg:#ffd54a;--fg:#15171c}.red{--bg:#c22b1c;--fg:#fff}
+.z1{--bg:#f1f4fa;--fg:#15171c}.z2{--bg:#d5ddee;--fg:#15171c}.z3{--bg:#aebcdd;--fg:#15171c}.z4{--bg:#4a5e9c;--fg:#fff}.z5{--bg:#293768;--fg:#fff}.z6{--bg:#0f1426;--fg:#fff}
+section,.half,.cols>div{background:var(--bg);color:var(--fg)}
+section{min-height:100svh;display:flex;align-items:center;position:relative;scroll-margin-top:0}
+.in{width:100%;max-width:1320px;margin:auto;padding:112px clamp(20px,5vw,72px) 88px;display:grid;gap:44px}
+h1{font-size:clamp(48px,6.6vw,104px);line-height:.98;letter-spacing:-.03em;font-weight:750;text-wrap:balance}
+h2{font-size:clamp(38px,5vw,68px);line-height:1.04;letter-spacing:-.022em;font-weight:750;text-wrap:balance;max-width:17ch}
+h3{font-size:26px;line-height:1.2;letter-spacing:-.01em;font-weight:700;margin-bottom:10px}
+.huge{font-size:clamp(46px,8vw,124px);line-height:1;letter-spacing:-.03em;font-weight:750;text-wrap:balance}
+.lead{font-size:clamp(20px,1.9vw,26px);line-height:1.42;max-width:36em;text-wrap:pretty}.lead+.lead{margin-top:16px}.in>.lead+.lead{margin-top:-20px}.strong{font-weight:650}
+.note{max-width:34em}.lab{font-weight:650;margin-bottom:12px}
+a{color:inherit;text-underline-offset:4px}:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:44px 72px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.g3 p+p,.g2 p+p{margin-top:10px}.states{align-items:start}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.half{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:112px clamp(20px,5vw,72px) 88px}
+.words{background:none}.words .half{padding-bottom:260px}.words .half:nth-child(2){align-items:flex-start}.under{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:72px;background:#1b4ddb;color:#fff;padding:32px 40px;border-radius:18px;font-size:clamp(20px,2.2vw,30px);font-weight:650;line-height:1.35}
+.scene .guide [hidden]{display:none}.cols{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch}.cols>div{padding:112px clamp(20px,3vw,48px) 72px;display:flex;flex-direction:column;justify-content:flex-start;padding-top:30svh!important;gap:18px}.cols .huge{font-size:clamp(52px,7vw,108px)}
+.two{display:grid;grid-template-columns:3fr 2fr;gap:72px;align-items:center}.two h2{margin-bottom:28px}.sticky{background:#ffd54a;color:#15171c;justify-self:center;width:min(300px,80%);aspect-ratio:1;padding:32px;transform:rotate(-4deg);font-size:31px;font-weight:600;line-height:1.35}.sticky span{display:block;font-size:19px;margin-bottom:22px}
+.ph{display:grid;grid-template-columns:1fr 2fr;gap:32px;align-items:end}dt{font-weight:650}.ph h2{max-width:none}@media(min-width:1021px){.states .card{padding:22px 24px;gap:14px}.states .btn{padding-block:12px}section:has(.states) .in{padding-top:84px;padding-bottom:52px;gap:30px}}
+.work{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:36px;align-items:start}.work h2{font-size:clamp(36px,3.9vw,56px);margin-bottom:22px}.who{margin-top:32px}.who span{display:block}
+.card{background:#fff;color:#15171c;border-radius:18px;padding:28px;display:grid;gap:18px;max-width:420px;width:100%;font-size:17px;line-height:1.35}.paper .card{border:1px solid #cdd1d8}.card>div[data-v]{display:grid;gap:18px}
+.card small{display:block;font-size:15px;color:#565b66;line-height:1.4}.card b{font-weight:650}.ct{font-size:22px;font-weight:700;line-height:1.25}.cd{color:#565b66;margin-top:4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px}.st{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:650;border-radius:8px;padding:5px 10px;white-space:nowrap;flex:none}.st svg,.lock{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ok{color:#565b66;padding-right:0}.wait{background:#eceff3}.unsure{background:#ffefc2;color:#6b4700}.bad{background:#fbdcd7;color:#8c1d12}
+.btn{display:block;width:100%;text-align:center;font:650 17px/1.3 HG,sans-serif;border-radius:10px;padding:14px 16px;border:1.5px solid #15171c;background:#fff;color:#15171c}.btn.move{background:#1b4ddb;border-color:#1b4ddb;color:#fff}.act{display:grid;gap:7px}.card small.badtext{color:#8c1d12}button{cursor:pointer}button.btn:focus-visible{outline-color:#15171c}button.btn.line:hover{background:#eceff3}button.btn.move:hover{background:#143cae}
+.set{grid-template-columns:1fr auto;align-items:center}.set.warn{background:#ffefc2;border-color:#ffefc2!important}.set.warn small{color:#6b4700}.sw{width:52px;height:30px;border-radius:15px;border:1.5px solid #15171c;position:relative;background:#fff}.sw:after{content:"";position:absolute;width:21px;height:21px;border-radius:50%;background:#15171c;top:3px;left:4px}.sw.on{background:#15171c}.sw.on:after{background:#fff;left:24px}
+.try{width:100%;max-width:420px;margin:auto}.try .lab{font-size:22px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}.tabs button{font:500 17px/1.5 HG,sans-serif;color:inherit;background:none;border:0;border-bottom:3px solid transparent;padding:0 0 3px;min-height:32px}.tabs button:hover{border-color:currentColor}.tabs button[aria-pressed=true]{font-weight:700;border-color:currentColor}.tabrow{min-height:32px;line-height:32px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}.big{font:650 21px/1.2 HG,sans-serif;padding:19px 28px;border-radius:12px;border:2px solid #fff;background:#fff;color:#1b4ddb;text-decoration:none}.big.ghost{background:none;color:#fff}.big:hover{background:#dfe7ff;color:#143cae}#copied:empty{display:none}
+summary{cursor:pointer;font-weight:650;min-height:32px}textarea{width:100%;margin-top:14px;padding:20px;border:0;border-radius:12px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#15171c;background:#fff}
+section:focus{outline:0}.foot{min-height:0}.foot .in{padding-top:80px;gap:18px}.foot p{max-width:44em}
+header{position:fixed;inset:0 0 auto;z-index:5;background:var(--hb);color:var(--hf);display:flex;justify-content:space-between;gap:24px;padding:12px clamp(20px,5vw,72px);font-size:17px}header.two-tone{background:linear-gradient(90deg,#fff 50%,#15171c 50%)}header .home{font-weight:700;text-decoration:none}header nav{display:flex;gap:26px}header.two-tone .home{color:#15171c}header.two-tone nav{color:#fff}header nav a{text-decoration:none;padding:3px 0;border-bottom:3px solid transparent}header nav a:hover,header nav a[aria-current]{border-color:currentColor}
+@media(max-width:1020px){.g3,.work{grid-template-columns:1fr 1fr}.work>div:first-child{grid-column:1/-1}.ph{grid-template-columns:1fr}}
+@media(max-width:760px){body{font-size:18px}header .home{display:none}header nav{width:100%;justify-content:space-between;gap:8px;font-size:16px}.split,.cols,.g2,.g3,.work,.two{grid-template-columns:minmax(0,1fr)}.half{min-height:50svh;padding-top:72px;padding-bottom:56px}.split .paper{padding-top:96px}.cols>div{padding-block:72px!important}.cols>div:first-child{padding-top:112px!important}.in{padding-top:88px;padding-bottom:72px;gap:32px}.words .half{padding-block:88px}.under{position:static;grid-column:1;border-radius:0;padding:40px 20px}header.two-tone{background:#fff}header.two-tone nav{color:#15171c}.card{max-width:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+header.tri nav{color:#fff}@media(max-width:1020px) and (min-width:761px){header nav{gap:16px;font-size:16px}}@media(max-width:760px){header.tri{background:#fff!important;color:#15171c!important}header.tri nav{color:#15171c}}
+section{min-height:0}.in{padding-top:96px;padding-bottom:96px}header{position:static;align-items:center}header .home{display:block!important}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:center}.hero h1{font-size:clamp(44px,5.4vw,84px);margin-bottom:26px}.hero .cta{margin-top:34px}.pair{display:grid;gap:26px;justify-items:end}.pair>div{width:100%;max-width:400px}
+.big{border-color:currentColor}.ink .big,.blue .big{border-color:#fff}.paper .big{background:#1b4ddb;border-color:#1b4ddb;color:#fff}.paper .big:hover{background:#143cae}
+.step{display:grid;grid-template-columns:1fr 1.5fr;gap:64px;align-items:start}.step ol{padding-left:26px;display:grid;gap:10px;margin-bottom:28px;font-size:21px}.step h2{margin-bottom:20px}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:24px;font-weight:650}textarea:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}.form{display:grid;gap:18px}.form textarea{margin:0;resize:vertical}.form .lead{font-size:20px}
+.see{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:72px;align-items:start}.stage{min-height:480px;display:grid;align-items:center}.shot{width:100%}.two{display:grid;gap:12px}[hidden]{display:none!important}dl{display:grid;gap:2px;font-size:21px;margin:18px 0 0}dt{color:#565b66;font-size:18px;margin-top:12px}dd{margin:0;font-weight:600}.nx{margin-top:32px}.inf{min-height:350px}.quiet .big{background:#1b4ddb;border-color:#1b4ddb;color:#fff}.quiet .big.ghost{background:none;border-color:#15171c;color:#15171c}.keep{margin-top:64px;padding-top:36px;border-top:1px solid #15171c40}.keep ul{padding-left:24px;margin-top:12px;font-size:21px;display:grid;gap:6px}
+.bits{columns:3;column-gap:28px}.bits>div{break-inside:avoid;margin-bottom:36px}.bits p{margin-bottom:14px}
+table{border-collapse:collapse;width:100%;font-size:21px}th{text-align:left;font-weight:650;font-size:19px}td,th{padding:14px 24px 14px 0;border-bottom:1px solid #15171c40;vertical-align:top}td:last-child{font-weight:650}
+.foot .in{padding-top:64px;padding-bottom:64px}
+@media(max-width:1020px){.see{grid-template-columns:minmax(0,1fr);gap:36px}.stage,.inf{min-height:0}.hero,.step{grid-template-columns:minmax(0,1fr);gap:40px}.pair{justify-items:start}.bits{columns:2}}
+@media(max-width:760px){.in{padding-top:64px;padding-bottom:64px}.bits{columns:1}.phead .big{width:auto;font-size:18px;padding:14px 18px}header nav{display:flex!important;width:auto;gap:18px}header .home{font-size:16px}.big{width:100%;text-align:center}table{font-size:18px}td,th{padding-right:14px}}
+
+.form textarea,.field{width:100%;box-sizing:border-box;font:inherit;font-size:18px;line-height:1.5;padding:14px 16px;border:1.5px solid #15171c;border-radius:10px;background:#fff;color:#15171c}#plan,#out{font:16px/1.55 ui-monospace,Menlo,Consolas,monospace}
+.paper .big.ghost{background:none;border-color:#15171c;color:#15171c}.form .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-start}.err{background:#fbdcd7;color:#8c1d12;padding:16px 20px;border-radius:12px;font-size:19px}
+.chg{background:#fff;border:1px solid #cdd1d8;border-radius:18px;padding:36px;margin-bottom:28px;color:#15171c}.chg h3{margin:14px 0 4px}.sp{display:inline-block;font-size:16px;font-weight:650;border-radius:8px;padding:4px 12px;border:1.5px solid #15171c}.sp.Glance{background:#ffefc2;border-color:#ffefc2;color:#6b4700}.sp.Stop{background:#15171c;color:#fff}
+.chg fieldset{border:0;padding:0;margin:28px 0 0;min-width:0}.chg legend{font-weight:650;font-size:21px;margin-bottom:12px;padding:0}.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.pick label{display:flex;gap:10px;align-items:center;border:1.5px solid #15171c;border-radius:10px;padding:14px 16px;font-size:19px;font-weight:600;cursor:pointer}.pick input,.chk input{width:20px;height:20px;accent-color:#1b4ddb;flex:none}.pick label:has(:checked){background:#e3eafd;border-color:#1b4ddb}.pick label:focus-within{outline:3px solid #1b4ddb;outline-offset:2px}
+.more{display:grid;gap:18px;margin-top:20px}.more label{font-size:18px;font-weight:600;display:grid;gap:6px}.more .chk{display:flex;gap:12px;align-items:flex-start;font-weight:500}.left{margin-top:20px;font-size:18px;color:#565b66}.grp{margin:0 0 20px}.grp+.chg{margin-top:0}
+@media(max-width:760px){.pick{grid-template-columns:1fr}.chg{padding:24px 20px}}
+
+</style>
+</head>
+<body>
+<header class="hd ink" style="--hb:#15171c;--hf:#fff"><a class="home" href="../">Secure design system</a><nav aria-label="Links"><a href="../start/">Get the prompt</a><a href="https://github.com/rockysahooart/secure-design-system">GitHub</a></nav></header>
+<main>
+<section class="ink"><div class="in"><h1 style="font-size:clamp(44px,5.4vw,84px);margin-bottom:26px">Decide what your agent changes</h1><p class="lead">Paste its plan, go through the changes, and copy your answers back. Your plan stays in your browser.</p></div></section>
+<section class="paper"><div class="in step"><div><h2>1. Paste the plan</h2><p class="lead">Your agent gives you a block that starts with “CHANGE 1.” Paste the whole thing.</p></div><div class="form"><label class="lab" for="plan">Your agent’s plan</label><textarea id="plan" rows="12" spellcheck="false"></textarea><div class="row"><button class="big" id="read">Show the changes</button><button class="big ghost" id="ex">Try an example</button></div><div id="msg" role="status"></div></div></div></section>
+<section class="quiet" id="decide" hidden><div class="in"><h2 tabindex="-1" id="dh">2. Decide on each change</h2><p class="lead" style="margin-bottom:40px">The riskiest ones come first. If you skip one, your agent is told to leave it alone.</p><div id="list"></div></div></section>
+<section class="blue" id="send" hidden><div class="in step"><div><h2>3. Send your answers back</h2><p class="lead" id="sum" role="status"></p></div><div class="form"><label class="lab" for="who">Your name</label><input class="field" id="who" autocomplete="name"><div class="phead"><label for="out">Your answers</label><button class="big" id="cp">Copy my answers</button></div><p id="cpd" role="status" class="lead"></p><textarea id="out" readonly rows="16"></textarea><p class="lead">Paste this into your agent. Save a copy too, because this page forgets everything when you close it.</p></div></div></section>
+<section class="yellow"><div class="in step"><div><h2>What this can’t do</h2></div><div><p class="lead">It can’t make your agent listen. Check the finished design against your answers.</p><p class="lead">It can’t tell if a change is true. Ask the person who built it.</p></div></div></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),EX="CHANGE 1: Rename the payment button\nSpeed: Stop\nNow: \"Confirm\"\nAfter: \"Send $900\"\nWhy: The old button didn't say what would happen.\nProtects: Anyone moving fast.\nKeep: You can't get this back once it's sent.\n\nCHANGE 2: Say what happened when a payment fails\nSpeed: Stop\nNow: \"Something went wrong\"\nAfter: \"It didn't go through. Your money is still in your account.\"\nWhy: People might pay twice if they aren't sure.\nProtects: The sender.\nKeep: The money didn't leave the account.\n\nCHANGE 3: Shorten the page title\nSpeed: Glance\nNow: \"Payment and transfer center\"\nAfter: \"Send money\"\nWhy: It says what people came to do.\nProtects: New customers.\nKeep: none\n\nCHANGE 4: More space between the buttons\nSpeed: Go\nNow: 8 pixels apart\nAfter: 16 pixels apart\nWhy: It's easier to tap the right one.\nProtects: Anyone on a small phone.\nKeep: none";let L=[],copied=true;
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+function parse(s){const m=new Map(),seen=new Set(),twice=new Set();let c=null,k=null;
+for(const raw of s.replace(/\r/g,"").split("\n")){const l=raw.replace(/^[\s>#*\-]+/,"").replace(/\*\*/g,"").trim();
+if(!l||l.startsWith("```")){k=null;continue}
+const h=l.match(/^change\s+(\d+)\s*(?:[:.)]\s*(.*))?$/i);if(h){c={n:+h[1],title:(h[2]||"").trim()};k=null;seen.add(c.n);continue}
+const f=l.match(/^(speed|now|after|why|protects|keep)\s*:\s*(.*)$/i);if(f&&c){k=f[1].toLowerCase();if(k==="speed"&&m.has(c.n)&&m.get(c.n)!==c)twice.add(c.n);m.set(c.n,c);c[k]=f[2].trim();continue}
+if(k&&c)c[k]+=" "+l}
+const ok=[],bad=[];for(const n of seen){const x=m.get(n);x&&x.after?ok.push(x):bad.push(n)}
+for(const x of ok){const v=(x.speed||"").replace(/[^a-z]/gi,"").toLowerCase();x.sp={go:"Go",glance:"Glance",stop:"Stop"}[v]||"Stop";x.guess=!["go","glance","stop"].includes(v);x.fact=/^(none|n\/a|)\W*$/i.test(x.keep||"")?"":x.keep;x.title=x.title||"Change "+x.n;x.d={}}
+const o={Stop:0,Glance:1,Go:2};ok.sort((a,b)=>o[a.sp]-o[b.sp]||a.n-b.n);return{ok,bad,twice:[...twice]}}
+function need(x){const d=x.d;if(!d.a)return"Not decided yet.";if(d.a==="own"&&!(d.words||"").trim())return"Write the words you want.";if(d.a!=="no"&&x.fact&&!d.fact)return"Check that the fact is still there.";if((d.a==="no"||x.sp==="Stop")&&!(d.why||"").trim())return"Say why.";return""}
+function answers(){const who=$("who").value.trim(),t=new Date().toLocaleString([], {dateStyle:"long",timeStyle:"short"});let s="MY ANSWERS TO YOUR PLAN\nReviewed by "+(who||"(no name given)")+" on "+t+"\n\nDo only the changes marked YES or USE MY WORDS. Leave everything else as it is.\n";
+for(const x of [...L].sort((a,b)=>a.n-b.n)){const d=x.d,n=need(x);s+="\nCHANGE "+x.n+": "+x.title+"\n";if(n){s+="Answer: NOT DECIDED. Don't make this change.\n";continue}
+s+="Answer: "+({yes:"YES",own:"USE MY WORDS",no:"NO. Leave it as it is."})[d.a]+"\n";if(d.a==="yes")s+="After: "+x.after+"\n";if(d.a==="own")s+="After: "+d.words.trim()+"\n";if(d.a!=="no"&&x.fact)s+="Keep: "+x.fact+"\n";if((d.why||"").trim())s+="Reason: "+d.why.trim()+"\n";
+if(x.sp==="Stop"&&d.a!=="no")s+=(d.two||"").trim()?"Also approved by: "+d.two.trim()+"\n":"Second approval: missing. You can design it, but don't ship it until the person who owns the risk says yes.\n"}return s}
+function sync(){$("out").value=answers();const left=L.filter(need).length;$("sum").textContent=left?(L.length-left)+" of "+L.length+" decided. Your agent will be told to leave the rest alone.":"You’ve decided on all "+L.length+". You can copy your answers.";
+for(const x of L){const n=need(x);x.left.textContent=n||"Decided.";}}
+function card(x){const c=el("article","chg");c.append(el("span","sp "+x.sp,x.sp),el("h3","",x.n+". "+x.title));if(x.guess)c.append(el("p","","Your agent didn’t give this a speed we know, so we’re treating it as Stop."));
+const dl=el("dl");for(const [a,b] of [["Now",x.now||"Your agent didn’t say."],["After",x.after],["Why",x.why||"Your agent didn’t say."],["Who it protects",x.protects||"Your agent didn’t say."]])dl.append(el("dt","",a),el("dd","",b));
+if(x.fact)dl.append(el("dt","","Fact that has to stay"),el("dd","",x.fact));else if(x.sp==="Stop")dl.append(el("dt","","Fact that has to stay"),el("dd","","Your agent didn’t name one. Ask it before you say yes."));c.append(dl);
+const fs=el("fieldset"),pk=el("div","pick"),more=el("div","more");fs.append(el("legend","","What should your agent do?"),pk);for(const [v,t] of [["yes","Do it"],["own","Use my words"],["no","Leave it as it is"]]){const l=el("label"),i=el("input");i.type="radio";i.name="c"+x.n;i.value=v;i.checked=x.d.a===v;i.addEventListener("change",()=>{x.d.a=v;x.d.fact=false;copied=false;draw();sync()});l.append(i,el("span","",t));pk.append(l)}
+const box=(t,key,area,val)=>{const l=el("label","",t),i=el(area?"textarea":"input","field");if(area)i.rows=2;i.value=val||"";i.addEventListener("input",()=>{x.d[key]=i.value;if(key==="words"&&x.d.fact){x.d.fact=false;const k=more.querySelector("input[type=checkbox]");if(k)k.checked=false}copied=false;sync()});l.append(i);more.append(l)};
+function draw(){more.replaceChildren();const a=x.d.a;if(!a)return;if(a==="own"){if(x.d.words==null)x.d.words=x.after;box("Your words","words",1,x.d.words)}
+if(a!=="no"&&x.fact){const l=el("label","chk"),i=el("input");i.type="checkbox";i.checked=!!x.d.fact;i.addEventListener("change",()=>{x.d.fact=i.checked;copied=false;sync()});l.append(i,el("span","","The design will still make this clear: "+x.fact));more.append(l)}
+if(a==="no"||x.sp==="Stop")box("Why?","why",0,x.d.why);if(a!=="no"&&x.sp==="Stop")box("Who else approved it? This is the person who owns the risk. You can leave it empty for now.","two",0,x.d.two)}
+x.redraw=()=>{for(const i of pk.querySelectorAll("input"))i.checked=i.value===x.d.a;draw()};x.left=el("p","left");c.append(fs,more,x.left);draw();return c}
+function show(){const r=parse($("plan").value),m=$("msg");m.replaceChildren();const note=t=>m.append(el("p","err",t));
+if(!r.ok.length){L=[];$("decide").hidden=$("send").hidden=true;note("We couldn’t find any changes. Ask your agent to repeat its plan in the “CHANGE 1” format from the prompt.");return}
+if(r.bad.length)note("We couldn’t read change "+r.bad.join(", ")+". It isn’t in the list below, so ask your agent to write it again.");if(r.twice.length)note("Change "+r.twice.join(", ")+" was in there more than once. We’re showing the last one.");
+L=r.ok;copied=true;const box=$("list");box.replaceChildren();const go=L.filter(x=>x.sp==="Go");
+for(const x of L){if(go.length>1&&x===go[0]){const b=el("button","big","Do all "+go.length+" Go changes");b.addEventListener("click",()=>{for(const g of go)if(!g.d.a){g.d.a="yes";g.redraw()}copied=false;sync()});const p=el("div","grp");p.append(b);box.append(p)}box.append(card(x))}
+$("decide").hidden=$("send").hidden=false;$("cpd").textContent="";sync();$("dh").focus({preventScroll:true});$("decide").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+$("read").addEventListener("click",()=>{if(!copied&&!confirm("Start again? You’ll lose the answers below, because you haven’t copied them."))return;show()});
+$("ex").addEventListener("click",()=>{if($("plan").value.trim()&&$("plan").value!==EX&&!confirm("Replace the plan you pasted with the example?"))return;$("plan").value=EX;show()});$("who").addEventListener("input",sync);
+$("cp").addEventListener("click",async()=>{sync();const o=$("out");try{await navigator.clipboard.writeText(o.value);copied=true;$("cpd").textContent="Copied. Now paste it into your agent."}catch{o.focus();o.select();$("cpd").textContent="We couldn’t copy it for you. It’s selected below, so you can copy it yourself."}});
+addEventListener("beforeunload",ev=>{if(!copied)ev.preventDefault()});
+</script>
+</body>
+</html>

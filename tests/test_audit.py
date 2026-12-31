@@ -77,6 +77,14 @@ class AuditTest(unittest.TestCase):
             shown = re.search(r'<textarea id="prompt"[^>]*>(.*?)</textarea>', text, re.S).group(1)
             self.assertEqual(html.unescape(shown), self.prompt(), page)
 
+    def test_prompt_asks_for_the_format_the_review_sheet_reads(self):
+        prompt = self.prompt()
+        page = (ROOT / "docs/review/index.html").read_text(encoding="utf-8")
+        self.assertIn("CHANGE 1:", prompt)
+        for field in ("Speed", "Now", "After", "Why", "Protects", "Keep"):
+            self.assertRegex(prompt, rf"(?m)^{field}: ")
+            self.assertIn(f"\\n{field}: ", page)
+
     def test_links_between_files_work(self):
         for page in [*ROOT.glob("*.md"), *ROOT.glob("skills/**/*.md")]:
             for link in re.findall(r"\]\((?!http|#)([^)#]+)", page.read_text(encoding="utf-8")):

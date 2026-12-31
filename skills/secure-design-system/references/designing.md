@@ -39,7 +39,7 @@ Use `components.md` for the versions each part needs.
 | A "Stop" action | **Decision card** |
 | The end of a "Stop" action | **Receipt** |
 
-- **In Figma:** use the person's own components first. If they don't have any, ask them to duplicate the [starter file](https://www.figma.com/design/0gmDXphv5ad3O1dlJXK2nw?node-id=0-1) and send you the link to their copy. Use the variables, not loose colors. Never edit the original file.
+- **In Figma:** use the person's own components first. If they don't have any, ask them to duplicate the [starter file](https://www.figma.com/design/Ib4pzUNFCi3FoBmRSzy484?node-id=0-1) and send you the link to their copy. Use the variables, not loose colors. Never edit the original file.
 - **In code:** start from `../assets/risk-tokens.json` and match it to their brand.
 
 ## 4. Write the words
