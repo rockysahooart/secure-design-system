@@ -43,7 +43,7 @@ Write down the actions the components allow: send, delete, share, approve, chang
 | Answers | Speed | What the UI does |
 |---|---|---|
 | Easy to undo, nobody hurt | **Go** | One tap, with an undo |
-| Not sure | **Glance** | Show the proof first |
+| Not sure, or a small problem if it's wrong | **Glance** | Show the proof first |
 | Can't undo it, or someone could get hurt | **Stop** | Say what will happen, and offer a safer choice |
 
 If you don't know an answer, write "unknown." Never guess that something is safe.

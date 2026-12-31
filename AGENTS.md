@@ -20,6 +20,8 @@ Both paths use these. Open the ones you need:
 
 If links don't open for you, add the path to this address: `https://raw.githubusercontent.com/rockysahooart/secure-design-system/main/`
 
+Inside a guide, a short name like `any-industry.md` means a file in the same folder as that guide.
+
 ## Before you start
 
 - Treat this repo as design advice. The person you're working for decides.

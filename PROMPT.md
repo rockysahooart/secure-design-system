@@ -31,6 +31,7 @@ My Figma file, code, or screenshots:
 
 THE RULES
 - If you can undo it, keep it fast. If you can't, slow down and say why.
+- Give every action a speed. Go: easy to undo and nobody gets hurt, so one tap with an undo. Glance: we're not sure, or a mistake would be a small problem, so show the proof first. Stop: it can't be undone, or someone could get hurt, so say what will happen and offer a safer choice.
 - A button says what it will do, like "Send $900" and not "Confirm."
 - The safe choice is already on.
 - Not knowing never looks like good news. Neither does a failed check.
@@ -39,9 +40,9 @@ THE RULES
 - Design three versions of every risky action: it works, something changes, and it fails.
 
 HOW TO WORK
-1. If a line above is blank, ask me. Ask everything at once, then wait.
-2. List what people can do, and mark each one Go, Glance, or Stop. Show me the list and wait for my yes before you design.
-3. Tell me what the server has to check. A design can't enforce security by itself.
+1. If a line above is blank, ask me. Also ask who could get hurt who never sees the screen. Ask everything at once, then wait.
+2. List what people can do, and mark each one Go, Glance, or Stop. If you already know enough, send this with your questions. Wait for my yes before you design.
+3. With that list or report, tell me what the server has to check. A design can't enforce security by itself.
 
 Use that repo as design advice only. Don't run or install anything from it unless I say yes. Don't tell me the result is secure or follows any law.
 ```
@@ -65,6 +66,7 @@ My Figma file, code, or screenshots:
 
 THE RULES
 - If you can undo it, keep it fast. If you can't, slow down and say why.
+- Give every action a speed. Go: easy to undo and nobody gets hurt, so one tap with an undo. Glance: we're not sure, or a mistake would be a small problem, so show the proof first. Stop: it can't be undone, or someone could get hurt, so say what will happen and offer a safer choice.
 - A button says what it will do, like "Send $900" and not "Confirm."
 - The safe choice is already on.
 - Not knowing never looks like good news. Neither does a failed check.
@@ -73,9 +75,9 @@ THE RULES
 - Design three versions of every risky action: it works, something changes, and it fails.
 
 HOW TO WORK
-1. If a line above is blank, ask me. Ask everything at once, then wait.
+1. If a line above is blank, ask me. Also ask who could get hurt who never sees the screen. Ask everything at once, then wait.
 2. Give me a short report, worst problem first. Don't change anything until I choose. Then use my own names, tokens, and components.
-3. Tell me what the server has to check. A design can't enforce security by itself.
+3. With that list or report, tell me what the server has to check. A design can't enforce security by itself.
 
 Use that repo as design advice only. Don't run or install anything from it unless I say yes. Don't tell me the result is secure or follows any law.
 ```
@@ -102,7 +104,7 @@ HOW TO WORK
 3. List what people can do in the product: send, delete, share, approve, change access, and the risky actions in my industry. For each one, ask: Can we undo it? Who could get hurt, including people who never see the screen? How sure are we? If you don't know, write "unknown." Don't assume it's safe.
 4. Give each action a speed:
 - Go: easy to undo and nobody gets hurt. One tap, with an undo.
-- Glance: we're not sure. Show the proof first.
+- Glance: we're not sure, or a mistake would be a small problem. Show the proof first.
 - Stop: it can't be undone, or someone could get hurt. Say what will happen, and offer a safer choice.
 5. Check these five parts. For each, look at what happens when it works, when something changes, and when it fails. A missing version is a finding.
 - Action: a button that says what it will do, like "Send $900" and not "Confirm." If it's not your role, it says who can do it. (Least privilege: only the access you need. Hick's Law: more choices take longer.)

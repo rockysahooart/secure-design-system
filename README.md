@@ -17,7 +17,7 @@ This project gives your agent a better starting point. **If you can undo it, kee
 When your agent follows this guide, it's told to:
 
 1. **Ask who could get hurt,** including people who never see the screen.
-2. **Sort every action.** *Go* is easy to undo. *Glance* means we're not sure. *Stop* means it can't be undone, or someone could get hurt.
+2. **Sort every action.** *Go* is easy to undo. *Glance* means we're not sure, or a mistake would be a small problem. *Stop* means it can't be undone, or someone could get hurt.
 3. **Design with five parts** that already have their risky and failed versions.
 4. **Use words that keep people safe,** like "Send $900 to Alex?" and not "Are you sure?"
 5. **Tell you what the server has to check,** because a screen can't enforce security by itself.

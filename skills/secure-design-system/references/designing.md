@@ -6,7 +6,7 @@ Use this when there's no design system yet, or when you're making a new screen. 
 
 ## 1. Ask first
 
-Ask all of these at once, then wait. Skip any you already know.
+Ask all of these at once, then wait. Skip any you already know. If you know enough to sort the actions, send that list along with your questions.
 
 - What are you making, and who uses it?
 - Who could get hurt who never sees the screen?
@@ -21,7 +21,7 @@ List everything someone can do. Use the five questions in `any-industry.md` to f
 | Speed | When | Design it like this |
 |---|---|---|
 | **Go** | Easy to undo, and nobody gets hurt | One tap, with an undo |
-| **Glance** | We're not sure | Show the proof first |
+| **Glance** | We're not sure, or a mistake would be a small problem | Show the proof first |
 | **Stop** | It can't be undone, or someone could get hurt | Say what will happen, and offer a safer choice |
 
 If you don't know, write "unknown." Show the person this list and wait for a yes before you draw anything.
@@ -35,10 +35,11 @@ Use `components.md` for the versions each part needs.
 | A button that does something | **Action** |
 | A choice that stays on or off | **Setting** |
 | Anything that gets checked or loaded | **Status** |
+| A "Glance" action | **Status** beside the proof, then an **Action** |
 | A "Stop" action | **Decision card** |
 | The end of a "Stop" action | **Receipt** |
 
-- **In Figma:** use the person's own components first. If they don't have any, use their copy of the [starter file](https://www.figma.com/design/0gmDXphv5ad3O1dlJXK2nw?node-id=0-1). Use the variables, not loose colors. Never edit the original file.
+- **In Figma:** use the person's own components first. If they don't have any, ask them to duplicate the [starter file](https://www.figma.com/design/0gmDXphv5ad3O1dlJXK2nw?node-id=0-1) and send you the link to their copy. Use the variables, not loose colors. Never edit the original file.
 - **In code:** start from `../assets/risk-tokens.json` and match it to their brand.
 
 ## 4. Write the words
