@@ -1,40 +1,83 @@
 # Secure design system
 
-Point an AI agent at the design system you already have. It finds the places where someone could get hurt by a mistake, and helps you fix them using your own parts.
+A design system with security built into its parts, and a guide any AI agent can follow while it designs.
 
-**The idea:** if you can undo it, keep it fast. If you can't, slow down and say why.
+**[Start here](https://rockysahooart.github.io/secure-design-system/start/)** to get the Figma file and a prompt for your agent.
+
+## The problem
+
+Ask an AI agent for a payment screen, and you may get a nice form, a "Confirm" button, and a "Success!" message. It looks finished. But it might not say you've never paid this person, that you can't get the money back, or what happens if it fails.
+
+Then a tired person taps the button, and we call it human error.
+
+This project gives your agent a better starting point. **If you can undo it, keep it fast. If you can't, slow down and say why.**
+
+## What it does
+
+When your agent follows this guide, it's told to:
+
+1. **Ask who could get hurt,** including people who never see the screen.
+2. **Sort every action.** *Go* is easy to undo. *Glance* means we're not sure. *Stop* means it can't be undone, or someone could get hurt.
+3. **Design with five parts** that already have their risky and failed versions.
+4. **Use words that keep people safe,** like "Send $900 to Alex?" and not "Are you sure?"
+5. **Tell you what the server has to check,** because a screen can't enforce security by itself.
 
 It works for any industry, from a one-person bakery to a hospital or a bank.
 
-**[See the case study](https://rockysahooart.github.io/secure-design-system/)** to find out how it was made and why.
+## What you get
 
-## What you'll get
+| | What it is | Who it's for |
+|---|---|---|
+| **[Figma file](https://www.figma.com/design/0gmDXphv5ad3O1dlJXK2nw?node-id=0-1)** | Seven components with their states, plus color, spacing, and text styles | Designers |
+| **[Prompts](PROMPT.md)** | Paste one into any AI agent. It includes the link to this repo | Everyone |
+| **[AGENTS.md](AGENTS.md)** | Where your agent starts reading | AI agents |
+| **[Skill](skills/secure-design-system/SKILL.md)** | The same guide, installed in Claude Code | People who'll use it often |
+| **[Scanner](#3-run-only-the-scanner)** | Finds risky patterns in web code | Developers |
 
-A short report, with the worst problem first. For example:
+## The five parts
 
-| Where | What could happen to someone | Smallest fix | What the server has to check |
+Each part pairs a security rule with a UX law.
+
+| Part | What it does for people | Security rule | UX law |
 |---|---|---|---|
-| `SendMoney.jsx` | The button says "Confirm," and failures are hidden. Someone could think rent was paid when it wasn't. | Name the button "Send $900," and add a failed version with its own words. | That this person can send this amount |
+| **Action** | Says what the button will do | Least privilege | Hick's Law |
+| **Setting** | Starts out safe | Secure by default | Tesler's Law |
+| **Status** | Admits when it doesn't know | Fail-safe defaults | Doherty Threshold |
+| **Decision card** | Puts the proof beside the choice | Zero trust | Aesthetic-Usability Effect |
+| **Receipt** | Says what happened and what's next | Audit trail | Peak-End Rule |
 
-Then it asks which fixes you want. It's told not to change anything until you choose.
+The rules and laws are well known. Pairing them this way is my own idea, not a standard. The Figma file has two small helpers too: a **proof row**, and a **quick card** for easy choices.
+
+## The words
+
+| Instead of | Write |
+|---|---|
+| Are you sure? | Send $900 to Alex? |
+| Confirm | Send $900 |
+| Something went wrong | It didn't go through. Your money is still in your account. |
+| No results | We couldn't load your alerts. That doesn't mean it's quiet. |
+
+[See all the words](skills/secure-design-system/references/writing.md)
 
 ## Pick how to use it
 
 | You want to | Do this | You need |
 |---|---|---|
-| Try it now, with any AI | [Paste the prompt](#1-paste-the-prompt) | Any AI chat or agent |
+| Try it now, with any AI | [Paste a prompt](#1-paste-a-prompt) | Any AI chat or agent |
 | Use it often in Claude Code | [Install the skill](#2-install-the-skill-in-claude-code) | Claude Code |
 | Only check your code | [Run the scanner](#3-run-only-the-scanner) | Python 3.8 or newer |
 
 ---
 
-## 1. Paste the prompt
+## 1. Paste a prompt
 
-1. Open **[PROMPT.md](PROMPT.md)** and copy the box.
-2. Fill in the four lines at the top.
-3. Paste it into your agent.
+1. Open the **[start page](https://rockysahooart.github.io/secure-design-system/start/)** and choose whether you're making something new or improving what you have.
+2. Copy the prompt and paste it into your agent.
+3. Answer its questions. It's told to wait for your yes before it designs or changes anything.
 
-If your agent can't open files, attach screenshots or paste in your component code.
+**Using Figma?** Open the [Figma file](https://www.figma.com/design/0gmDXphv5ad3O1dlJXK2nw?node-id=0-1) and duplicate it to your drafts first. Then give your agent the link to your copy.
+
+**Can't use the page?** The same prompts are in [PROMPT.md](PROMPT.md), with one for agents that can't open links.
 
 ---
 
@@ -134,26 +177,15 @@ It reads `.jsx`, `.tsx`, `.js`, `.ts`, `.vue`, `.svelte`, `.html`, and `.astro` 
 | "Found no UI files to read" | Point it at the folder that holds your components |
 | "No matches" | That doesn't mean it's safe. Use the prompt or the skill to check by hand |
 
-## How it thinks
-
-It checks five parts. Each one pairs a security rule with a UX law.
-
-| Part | What it does | Security rule | UX law |
-|---|---|---|---|
-| **Action** | Says what the button will do | Least privilege | Hick's Law |
-| **Setting** | Starts out safe | Secure by default | Tesler's Law |
-| **Status** | Admits when it doesn't know | Fail-safe defaults | Doherty Threshold |
-| **Decision card** | Puts the proof beside the choice | Zero trust | Aesthetic-Usability Effect |
-| **Receipt** | Says what happened and what's next | Audit trail | Peak-End Rule |
-
-The rules and laws are well known. Pairing them this way is my own idea, not a standard.
-
 ## What's in here
 
 | File | What it's for |
 |---|---|
-| [PROMPT.md](PROMPT.md) | The prompt for any AI |
+| [Start page](docs/start/index.html) | The link to send people |
+| [PROMPT.md](PROMPT.md) | The prompts for any AI |
+| [AGENTS.md](AGENTS.md) | Where an AI agent starts |
 | [SKILL.md](skills/secure-design-system/SKILL.md) | The steps Claude follows |
+| [Designing something new](skills/secure-design-system/references/designing.md) | The steps for a new screen or system |
 | [Any industry](skills/secure-design-system/references/any-industry.md) | Five questions, and starting points for 20 industries |
 | [Five parts](skills/secure-design-system/references/components.md) | Every version each part needs |
 | [Team size](skills/secure-design-system/references/scale.md) | What changes from one person to a big company |
@@ -171,6 +203,8 @@ The rules and laws are well known. Pairing them this way is my own idea, not a s
 - **It isn't proven yet.** I haven't tested it with a team.
 
 ## Why I made it
+
+**[Read the case study](https://rockysahooart.github.io/secure-design-system/)** for the full story.
 
 I'm a product designer. Across banking, healthcare, and developer tools, I've worked on screens where a mistake affects a real person. This collects what I've learned into something other people can use.
 

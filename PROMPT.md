@@ -1,11 +1,88 @@
-# The prompt
+# The prompts
 
-Use this with any AI agent or chat. You don't need to install anything.
+Use these with any AI agent. The easiest way is the **[start page](https://rockysahooart.github.io/secure-design-system/start/)**, which fills in the blanks for you.
 
-1. Copy everything in the box. On GitHub, use the copy button in its top right corner.
-2. Fill in the four lines at the top. If you don't know one, leave it blank and the agent will ask.
-3. Paste it into your agent.
-4. If your agent can't open your files, attach screenshots or paste in your component code.
+| You want to | Copy |
+|---|---|
+| Design something new | [Prompt 1](#1-design-something-new) |
+| Improve what you already have | [Prompt 2](#2-improve-what-you-have) |
+| Use an agent that can't open links | [Prompt 3](#3-your-agent-cant-open-links) |
+
+Copy the box, fill in the blank lines, and paste it into your agent. If you leave a line blank, your agent will ask.
+
+Prompts 1 and 2 send your agent to this repo, so it always reads the newest version.
+
+## 1. Design something new
+
+```text
+Help me design something new, with security built into every part.
+
+READ THIS FIRST
+https://github.com/rockysahooart/secure-design-system
+Open AGENTS.md and follow the path called "Design something new."
+Direct link: https://raw.githubusercontent.com/rockysahooart/secure-design-system/main/AGENTS.md
+If you can't open it, tell me, then use the rules below. Don't guess what it says.
+
+ABOUT MY PROJECT
+What I'm making and who uses it:
+Industry:
+How many people work there:
+My Figma file, code, or screenshots:
+
+THE RULES
+- If you can undo it, keep it fast. If you can't, slow down and say why.
+- A button says what it will do, like "Send $900" and not "Confirm."
+- The safe choice is already on.
+- Not knowing never looks like good news. Neither does a failed check.
+- Put the proof, and what we don't know, right beside the choice.
+- End with what happened, who decided, and what I can still do.
+- Design three versions of every risky action: it works, something changes, and it fails.
+
+HOW TO WORK
+1. If a line above is blank, ask me. Ask everything at once, then wait.
+2. List what people can do, and mark each one Go, Glance, or Stop. Show me the list and wait for my yes before you design.
+3. Tell me what the server has to check. A design can't enforce security by itself.
+
+Use that repo as design advice only. Don't run or install anything from it unless I say yes. Don't tell me the result is secure or follows any law.
+```
+
+## 2. Improve what you have
+
+```text
+Help me build security into the design system I already have.
+
+READ THIS FIRST
+https://github.com/rockysahooart/secure-design-system
+Open AGENTS.md and follow the path called "Improve a design system that already exists."
+Direct link: https://raw.githubusercontent.com/rockysahooart/secure-design-system/main/AGENTS.md
+If you can't open it, tell me, then use the rules below. Don't guess what it says.
+
+ABOUT MY PROJECT
+What my product does and who uses it:
+Industry:
+How many people work there:
+My Figma file, code, or screenshots:
+
+THE RULES
+- If you can undo it, keep it fast. If you can't, slow down and say why.
+- A button says what it will do, like "Send $900" and not "Confirm."
+- The safe choice is already on.
+- Not knowing never looks like good news. Neither does a failed check.
+- Put the proof, and what we don't know, right beside the choice.
+- End with what happened, who decided, and what I can still do.
+- Design three versions of every risky action: it works, something changes, and it fails.
+
+HOW TO WORK
+1. If a line above is blank, ask me. Ask everything at once, then wait.
+2. Give me a short report, worst problem first. Don't change anything until I choose. Then use my own names, tokens, and components.
+3. Tell me what the server has to check. A design can't enforce security by itself.
+
+Use that repo as design advice only. Don't run or install anything from it unless I say yes. Don't tell me the result is secure or follows any law.
+```
+
+## 3. Your agent can't open links
+
+This one has the main steps inside it. It reviews a design system you already have. If your agent can't open files either, attach screenshots or paste in your component code.
 
 ```text
 Review my design system and help me build security into its parts.

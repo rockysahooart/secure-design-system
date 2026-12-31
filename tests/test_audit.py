@@ -66,10 +66,24 @@ class AuditTest(unittest.TestCase):
             self.assertIn(f"- {name}:", prompt)
 
     def test_website_copies_the_same_prompt(self):
-        prompt = re.search(r"```text\n(.*?)```", (ROOT / "PROMPT.md").read_text(encoding="utf-8"), re.S).group(1)
+        prompt = re.search(r"```text\n(Review my.*?)```", (ROOT / "PROMPT.md").read_text(encoding="utf-8"), re.S).group(1)
         page = (ROOT / "docs/index.html").read_text(encoding="utf-8")
         shown = re.search(r'<textarea id="prompt"[^>]*>(.*?)</textarea>', page, re.S).group(1)
         self.assertEqual(html.unescape(shown), prompt)
+
+    def test_start_page_uses_the_same_prompts(self):
+        prompts = re.findall(r"```text\n(Help me.*?)```", (ROOT / "PROMPT.md").read_text(encoding="utf-8"), re.S)
+        page = (ROOT / "docs/start/index.html").read_text(encoding="utf-8")
+        shown = re.findall(r"<template[^>]*>(.*?)</template>", page, re.S)
+        self.assertEqual(len(prompts), 2)
+        self.assertEqual([html.unescape(s) for s in shown], prompts)
+        for prompt in prompts:
+            self.assertIn("https://github.com/rockysahooart/secure-design-system", prompt)
+
+    def test_links_between_files_work(self):
+        for page in [*ROOT.glob("*.md"), *ROOT.glob("skills/**/*.md")]:
+            for link in re.findall(r"\]\((?!http|#)([^)#]+)", page.read_text(encoding="utf-8")):
+                self.assertTrue((page.parent / link).exists(), f"{page.name}: {link}")
 
     def test_every_guide_the_skill_names_exists(self):
         skill = ROOT / "skills/secure-design-system"

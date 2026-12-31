@@ -1,6 +1,6 @@
 ---
 name: secure-design-system
-description: Review the design system, component library, or UI kit someone already has, in any industry, and build security into its parts. Finds risky actions that look harmless, failures that look like success, missing states, and hidden role rules, then proposes tokens, component states, and wording that fit the system already there. Use when someone asks to make a design system or UI safer, more secure, or more trustworthy, or to add risk, approval, error, or audit states.
+description: Review the design system, component library, or UI kit someone already has, in any industry, and build security into its parts. Finds risky actions that look harmless, failures that look like success, missing states, and hidden role rules, then proposes tokens, component states, and wording that fit the system already there. Also guides new screens and new design systems from the start. Use when someone asks to make or design a UI or design system that is safer, more secure, or more trustworthy, or to add risk, approval, error, or audit states.
 ---
 
 # Secure design system
@@ -8,6 +8,8 @@ description: Review the design system, component library, or UI kit someone alre
 Take the design system someone already has and help it carry more of the security, so the people using the product don't have to.
 
 **The balance rule:** if you can undo it, keep it fast. If you can't, slow down and say why.
+
+**Making something new?** Follow `references/designing.md` instead of the steps below. To review what already exists, keep reading.
 
 ## What this does and doesn't do
 
